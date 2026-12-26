@@ -1,17 +1,17 @@
-# Akari student portal
-A responsive, dependency-free academic prototype. All organisations and opportunities are illustrative. No real applications are sent. Student profile, saved roles, submitted application details and guide progress are stored locally in the browser. Do not enter sensitive or real applicant information for the demonstration. The CV file is never uploaded; only its name is saved.
+# Akari
+Internships, graduate jobs and scholarships matched to a student's year, skills and goals, with an application tracker.
 
-## Run locally
-Open index.html in a browser, or use `python3 -m http.server 8000` and visit http://localhost:8000.
+Plain HTML, CSS and JavaScript. No build step. Hosted on Vercel, with Supabase for listings, Google sign-in and student data.
 
-## Deploy on Vercel
-1. Extract this ZIP and create a GitHub repository named akari-student-portal.
-2. Upload index.html, style.css, app.js and this README to the repository root.
-3. In Vercel select Add New > Project, import the repository, choose framework preset Other. Leave build command empty and use the repository root as the output directory (or leave the default if it serves the root).
-4. Deploy and open the URL Vercel assigns.
+| File | What it is |
+|---|---|
+| `config.js` | Your settings. The only file to edit by hand for setup |
+| `data.js` | Skills, guides and the sample listings shown in preview mode |
+| `app.js` | How the app works |
+| `index.html`, `style.css` | Page frame and design |
 
-## Demo sequence
-Home > For you > My profile (change career field or skills) > For you (observe ranking change) > Explore (filter) > View details > Save > Apply (complete form) > My applications > Deadline tracker > Career guidance (complete a guide).
+With `supabaseUrl` or `supabaseKey` empty, the site runs in preview mode with invented listings.
 
-## Database mapping
-Profile corresponds to student and student_profile; opportunity categories and career interests represent pathway; the matching calculation represents recommendation. The application tracker and guidance resources model the remaining student-facing workflows. This prototype does not connect to the existing SQL or MongoDB databases. A real deployment would need authenticated server-side APIs and persistent database storage. No administrator analytics is included in this student-facing version.
+Listings are managed in Supabase, in the `opportunities` table. Only rows with `published` set to true, and a deadline that has not passed, are shown.
+
+Never put a Supabase secret key (`sb_secret_...` or `service_role`) in this repository.
